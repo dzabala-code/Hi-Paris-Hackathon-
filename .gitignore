@@ -1,0 +1,15 @@
+# competition data (too big for git, and not ours to share)
+data/
+final/output/
+
+# earlier versions of the code and scratch outputs
+old/
+outputs/
+
+# duplicate of the unzipped lexicon
+lexicons/NRC-VAD-Lexicon-v2.1.zip
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
