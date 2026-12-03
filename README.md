@@ -47,8 +47,11 @@ The figures come from `python final/make_figures.py` (a sample of one test speec
 
 ## Quick start
 
-The competition data is not in the repository. Put `x_test_final.csv` and `y_test_zero.csv` (and
-`x_train_final.csv` to retrain the ridge) in `data/`.
+`data/x_test_sample.csv` (8,349 test speeches: 2,000 per parliament plus the 360 annotated ones) is
+in the repository, so everything below runs right after cloning. The full test set (857 MB) is over
+GitHub's file limit: put `x_test_final.csv` in `data/` and the scripts use it instead. On the
+sample, scores are standardised on fewer speeches, so the numbers move in the second decimal
+(valence 0.54 instead of 0.55 on the annotated speeches).
 
 ```bash
 pip install -r requirements.txt
@@ -74,7 +77,7 @@ hand and the evaluation.
 ## Layout
 
 ```
-data/              competition data (not in the repository)
+data/              test sample and submission template (full test set to add by hand)
 lexicons/          NRC-VAD v2.1 (English), its French translation, a GloVe valence axis
 lexicon_method/
     rules.py       stop lists, negators, intensifiers, stance patterns, procedural sentences

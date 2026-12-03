@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from run import ROOT, TEST, A, V, Pipeline  # noqa: E402
+from run import ROOT, TEST, FULL_TEST, A, V, Pipeline  # noqa: E402
 from lexicon_method import rules  # noqa: E402
 
 DOCS = ROOT / "docs"
@@ -118,7 +118,7 @@ def arousal_by_parliament(S):
 def main():
     DOCS.mkdir(exist_ok=True)
     pipe = Pipeline()
-    df = pd.read_csv(TEST, usecols=pipe.columns(), dtype={"id": str}, skiprows=lambda i: i > 0 and i % 25)
+    df = pd.read_csv(TEST, usecols=pipe.columns(), dtype={"id": str}, skiprows=(lambda i: i > 0 and i % 25) if TEST == FULL_TEST else None)
     S = pipe.scores(df)
     # for display: drop "Mr. BYRD." headers and stage directions
     S["text"] = [" ".join(rules.STAGE.sub(" ", rules.SPEAKER_HEADER.sub("", t) if s == "us_congress" else t).split())

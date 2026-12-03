@@ -1,5 +1,6 @@
-# competition data (too big for git, and not ours to share)
-data/
+# full test set: 857 MB, over GitHub's 100 MB limit (data/x_test_sample.csv is committed instead)
+data/x_test_final.csv
+data/x_train_final.csv
 final/output/
 
 # earlier versions of the code and scratch outputs

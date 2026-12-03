@@ -1,6 +1,6 @@
 """Final run: valence from the lexicon method, arousal from the ridge method.
 
-    python final/run.py                                         # whole test set
+    python final/run.py                                         # whole test set (or the sample)
     python final/run.py --input data/x_train_final.csv --rows 10000
 
 or from Python, the way the organisers do it:
@@ -23,7 +23,9 @@ from lexicon_method import LexiconModel  # noqa: E402
 from lexicon_method.model import COLUMNS as LEXICON_COLUMNS  # noqa: E402
 from ridge_method import RidgeArousal  # noqa: E402
 
-TEST = ROOT / "data" / "x_test_final.csv"
+FULL_TEST = ROOT / "data" / "x_test_final.csv"
+SAMPLE = ROOT / "data" / "x_test_sample.csv"  # 8,349 test speeches, in the repository
+TEST = FULL_TEST if FULL_TEST.exists() else SAMPLE
 TEMPLATE = ROOT / "data" / "y_test_zero.csv"
 OUTPUT = ROOT / "final" / "output" / "submission.csv"
 V, A = "valence_chunks_weighted_mean", "arousal_chunks_weighted_mean"
@@ -73,7 +75,7 @@ def show(S, df, k=3):
 
 def main():
     parser = argparse.ArgumentParser(description="Valence and arousal of parliamentary speeches.")
-    parser.add_argument("--input", default=str(TEST), help="CSV with the organisers' columns (default: test set)")
+    parser.add_argument("--input", default=str(TEST), help="CSV with the organisers' columns (default: the test set, or the sample if it is absent)")
     parser.add_argument("--rows", type=int, help="read only the first N rows")
     parser.add_argument("--output", default=str(OUTPUT))
     args = parser.parse_args()
@@ -84,7 +86,7 @@ def main():
     print(f"{len(df):,} speeches read in {time.time() - t0:.0f} s")
     S = pipe.scores(df)
     sub = S[["id", V, A]]
-    if Path(args.input).resolve() == TEST and args.rows is None:
+    if Path(args.input).resolve() == FULL_TEST and args.rows is None:
         sub = pd.read_csv(TEMPLATE, usecols=["id"], dtype={"id": str}).merge(sub, on="id", how="left")
         sub = sub.fillna(0.5)
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
